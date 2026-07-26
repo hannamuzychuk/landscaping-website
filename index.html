@@ -42,34 +42,36 @@
                 <img src="images/logo.svg" alt="giarddesign" width="114" height="19">
             </a>
 
-            <ul class="hidden items-center gap-12 lg:flex">
-                <li class="relative">
-                    <button
-                        type="button"
-                        id="offer-btn"
-                        aria-expanded="false"
-                        aria-controls="offer-menu"
-                    >
-                        Oferta
-                        <span class="nav-caret" aria-hidden="true"></span>
-                    </button>
-                    <ul id="offer-menu" hidden>
-                        <li><a href="#offer">Projekty</a></li>
-                        <li><a href="#offer">Wizualizacje</a></li>
-                        <li><a href="#offer">Realizacje</a></li>
-                    </ul>
-                </li>
-                <li class="relative">
-                    <a class="nav-link" href="#about">O firmie</a>
-                </li>
-                <li class="relative">
-                    <a class="nav-link" href="#projects">Realizacje</a>
-                </li>
-                <li class="relative">
-                    <a class="nav-link" href="#contact">Kontakt</a>
-                </li>
+            <div class="ml-auto flex items-center gap-4 lg:gap-12">
+                <ul class="hidden items-center gap-12 lg:flex">
+                    <li class="relative">
+                        <button
+                            type="button"
+                            id="offer-btn"
+                            aria-expanded="false"
+                            aria-controls="offer-menu"
+                        >
+                            Oferta
+                            <span class="nav-caret" aria-hidden="true"></span>
+                        </button>
+                        <ul id="offer-menu" hidden>
+                            <li><a href="#offer">Projekty</a></li>
+                            <li><a href="#offer">Wizualizacje</a></li>
+                            <li><a href="#offer">Realizacje</a></li>
+                        </ul>
+                    </li>
+                    <li class="relative">
+                        <a class="nav-link" href="#about">O firmie</a>
+                    </li>
+                    <li class="relative">
+                        <a class="nav-link" href="#projects">Realizacje</a>
+                    </li>
+                    <li class="relative">
+                        <a class="nav-link" href="#contact">Kontakt</a>
+                    </li>
+                </ul>
 
-                <li class="relative flex items-center">
+                <div class="search relative flex items-center" id="search">
                     <button type="button" id="search-btn" aria-label="Search">
                         <svg width="24" height="24" aria-hidden="true">
                             <use href="images/icons.svg#icon-search"></use>
@@ -89,14 +91,14 @@
                             </svg>
                         </button>
                     </div>
-                </li>
-            </ul>
+                </div>
 
-            <button type="button" id="menu-toggle" class="lg:hidden" aria-label="Open menu">
-                <span class="nav-burger-line"></span>
-                <span class="nav-burger-line"></span>
-                <span class="nav-burger-line"></span>
-            </button>
+                <button type="button" id="menu-toggle" class="lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <span class="nav-burger-line"></span>
+                    <span class="nav-burger-line"></span>
+                    <span class="nav-burger-line"></span>
+                </button>
+            </div>
         </nav>
 
         <div  id="mobile-menu" hidden>
@@ -205,7 +207,98 @@
             </div>
         </div>
     </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="bg-green text-cream">
+        <div class="mx-auto grid max-w-page lg:grid-cols-2 lg:min-h-[720px]">
+            <div class="about-media">
+                <img
+                    class="about-image"
+                    src="images/about.webp"
+                    alt="O firmie giarddesign"
+                    width="688"
+                    height="720"
+                >
+            </div>
+            <div class="about-content flex flex-col justify-center px-6 py-16 md:px-10 lg:pl-24 lg:pr-[89px]">
+                <p class="about-label">O firmie</p>
+                <h2 class="about-title font-display italic">
+                    Tworzymy<br>z pasją
+                </h2>
+                <p class="about-text">
+                    Każdy projekt to nowe wyzwanie. Dlatego nasz zespół tworzą wykwalifikowani projektanci oraz architekci, których zadaniem jest rozpoznanie i realizacja potrzeb każdego Klienta. Nasza specjalizacja to przestrzenie nowoczesne, które charakteryzuje minimalizm, geometria i elegancka prostota. Tworzymy ogrody małoobsługowe, dostosowane do współczesnego trybu życia.
+                </p>
+                <a href="#projects" class="btn btn--outline-light">
+                    Poznaj nas bliżej
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INSTAGRAM ========== -->
+    <section id="instagram" class="bg-cream px-6 py-[60px] md:px-10 lg:px-[200px]">
+        <div class="instagram-box mx-auto flex max-w-[1040px] flex-col items-start justify-center gap-10 bg-green px-8 py-16 text-cream md:flex-row md:items-center md:justify-between md:gap-16 md:px-[110px] lg:min-h-[358px]">
+            <h2 class="instagram-title">
+                Zostańmy w kontakcie!<br>
+                Znajdziesz nas na <em class="font-display italic">Instagramie</em>.
+            </h2>
+            <div class="instagram-aside flex flex-col items-start gap-6">
+                <p class="instagram-text">
+                    Śledź nasze<br>
+                    najnowsze realizacje!
+                </p>
+                <a
+                    href="https://www.instagram.com/"
+                    class="btn btn--cream"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </section>
     </main>
+    <footer id="contact" class="bg-dark text-cream px-6 py-20 md:px-10 lg:px-[200px]">
+        <div class="mx-auto max-w-[1040px]">
+            <div class="flex dlex-col gap-8 md:flex:row md:item-center md:justify-between">
+                <a href="#">
+                    <img src="images/logo-light.svg" alt="giarddesign" width="114" height="19">
+                </a>
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                    <p>Daj znać, co możemy dla Ciebie zrobić!</p>
+                    <a href="#contact" class="btn btn--primary">
+                        Skontaktuj się z nami
+                    </a>
+                </div>
+            </div>
+
+            <hr class="footer-line my-[62px]">
+
+            <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <ul class="flex flex-wrap gap-8 md:gap:12" aria-label="Footer">
+                    <a href="#contact">Kontakt</a>
+                    <a href="https://www.instagram.com/">Instagram</a>
+                    <a href="https://www.facebook.com/">Facebook</a>
+                    <a href="https://www.linkedin.com/">LinkedIn</a>
+                </ul>
+            </div>
+            <div class="flex flex-col gap-2 sm:flex-row sm:gap-12">
+                <a href="tel:...">000-000-000</a>
+                <a href="mailto:...">giarddesign@kontakt.pl</a>
+              </div>
+
+              <div class="mt-[120px] flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <p>Prawa zastrzeżone © 2022</p>
+                <p class="flex items-center gap-4">
+                  <span>made by</span>
+                  <img src="images/logo-footer.svg" alt="" width="113" height="23">
+                </p>
+              </div>
+
+        </div>
+    </footer>
     <script src="script.js"></script>
 </body>
 </html>
