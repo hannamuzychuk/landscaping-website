@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>giarddesign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: "#111111",
+                        light: "#ffffff",
+                        beige: "#dcc1ab",
+                        cream: "#f5f0ec",
+                        green: "#1b5b31"
+                    },
+                    maxWidth: {
+                        page: "1440px",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Montserrat", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream font-sans text-dark">
+    
+    
+    <header class="bg-light">
+        <nav class="mx-auto flex h-[72px] max-w-page items-center justify-between px-6 md:px-10 lg:px-[89px]" aria-label="Main">
+            <a href="#" class="shrink-0">
+                <img src="images/logo.svg" alt="giarddesign" width="114" height="19">
+            </a>
+
+            <ul class="hidden items-center gap-12 lg:flex">
+                <li class="relative">
+                    <button
+                        type="button"
+                        id="offer-btn"
+                        aria-expanded="false"
+                        aria-controls="offer-menu"
+                    >
+                        Oferta
+                        <span class="nav-caret" aria-hidden="true"></span>
+                    </button>
+                    <ul id="offer-menu" hidden>
+                        <li><a href="#offer">Projekty</a></li>
+                        <li><a href="#offer">Wizualizacje</a></li>
+                        <li><a href="#offer">Realizacje</a></li>
+                    </ul>
+                </li>
+                <li class="relative">
+                    <a class="nav-link" href="#about">O firmie</a>
+                </li>
+                <li class="relative">
+                    <a class="nav-link" href="#projects">Realizacje</a>
+                </li>
+                <li class="relative">
+                    <a class="nav-link" href="#contact">Kontakt</a>
+                </li>
+
+                <li class="relative flex items-center">
+                    <button type="button" id="search-btn" aria-label="Search">
+                        <svg width="24" height="24" aria-hidden="true">
+                            <use href="images/icons.svg#icon-search"></use>
+                        </svg>
+                    </button>
+                    <div class="search-panel">
+                        <input
+                            type="search"
+                            class="search-input"
+                            id="search-input"
+                            placeholder="Szukaj..."
+                            aria-label="Search"
+                        >
+                        <button class="search-close" type="button" id="search-close" aria-label="Close">
+                            <svg width="20" height="20" aria-hidden="true">
+                                <use href="images/icons.svg#icon-close"></use>
+                            </svg>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+
+            <button type="button" id="menu-toggle" class="lg:hidden" aria-label="Open menu">
+                <span class="nav-burger-line"></span>
+                <span class="nav-burger-line"></span>
+                <span class="nav-burger-line"></span>
+            </button>
+        </nav>
+
+        <div  id="mobile-menu" hidden>
+            <a href="#offer">Oferta</a>
+            <a href="#about">O firmie</a>
+            <a href="#projects">Realizacje</a>
+            <a href="#contact">Kontakt</a>
+        </div>
+    </header>
+
+    <main>
+    <!-- ========== HERO ========== -->
+    <section id="hero" class="bg-beige">
+        <div class="mx-auto grid max-w-page lg:grid-cols-2 lg:min-h-[737px]">
+            <div class="hero-content flex flex-col justify-center px-6 py-16 md:px-10 lg:px-[89px] lg:pr-16">
+                <h1 class="hero-title font-display">
+                    Nowoczesna aranżacja Twojego ogrodu
+                </h1>
+                <p class="hero-text">
+                    Marka GiardDesign to wieloletnie doświadczenie i wysoka estetyka realizacji. Oferujemy kompleksowy zakres usług z indywidualnym podejściem do każdego projektu.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
+                    <a href="#projects" class="btn btn--outline">
+                        Zobacz nasze realizacje
+                        <span class="btn-arrow" aria-hidden="true">↓</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <img
+                    class="hero-image"
+                    src="images/hero.webp"
+                    alt="Nowoczesna aranżacja Twojego ogrodu"
+                    width="688"
+                    height="737"
+                >
+                <div class="hero-controls">
+                    <button type="button" class="hero-arrow" id="hero-prev" aria-label="Previous">←</button>
+                    <button type="button" class="hero-arrow" id="hero-next" aria-label="Next">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== OFFER ========== -->
+    <section id="offer" class="offer bg-cream px-6 py-16 md:px-10 md:py-24 lg:px-[89px] lg:py-[120px]">
+        <div class="mx-auto max-w-page">
+            <div class="offer-header">
+                <p class="offer-label">Oferta</p>
+                <h2 class="offer-title font-display italic">Działamy kompleksowo</h2>
+                <p class="offer-description">
+                    Oferujemy kompletną obsługę inwestycji terenów zielonych. Projektujemy nowoczesne ogrody przydomowe oraz rezydencjonalne. Stworzymy dla Ciebie projekt, zwizualizujemy go i wcielimy w życie, a na każdym etapie posłużymy radą i wieloletnim doświadczeniem.
+                </p>
+            </div>
+
+            <div class="offer-cards">
+                <article class="offer-card">
+                    <div>
+                        <svg class="offer-card-icon" width="40" height="40" aria-hidden="true">
+                            <use href="images/icons.svg#icon-project"></use>
+                        </svg>
+                        <h3 class="offer-card-title">Projekty</h3>
+                        <p class="offer-card-text">
+                            Zaprojektujemy Twój ogród w nowoczesnym stylu i z najlepszym wykorzystaniem istniejącej przestrzeni.
+                        </p>
+                    </div>
+                    <a href="#about" class="offer-card-link">
+                        Dowiedz się więcej
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+
+                <article class="offer-card">
+                    <div>
+                        <svg class="offer-card-icon" width="48" height="29" aria-hidden="true">
+                            <use href="images/icons.svg#icon-vizualizacja"></use>
+                        </svg>
+                        <h3 class="offer-card-title">Wizualizacje</h3>
+                        <p class="offer-card-text">
+                            Przedstawimy Ci projekty koncepcyjne w postaci wirtualnego spaceru animowanego w technologii 3D.
+                        </p>
+                    </div>
+                    <a href="#about" class="offer-card-link">
+                        Dowiedz się więcej
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+
+                <article class="offer-card">
+                    <div>
+                        <svg class="offer-card-icon" width="44" height="44" aria-hidden="true">
+                            <use href="images/icons.svg#icon-realizacja"></use>
+                        </svg>
+                        <h3 class="offer-card-title">Realizacje</h3>
+                        <p class="offer-card-text">
+                            Zrealizujemy Twoje marzenie przy użyciu najnowszych rozwiązań i zaawansowanych technologii.
+                        </p>
+                    </div>
+                    <a href="#projects" class="offer-card-link">
+                        Zobacz nasze realizacje
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
