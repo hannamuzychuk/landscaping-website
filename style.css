@@ -13,6 +13,7 @@ body {
 :root {
     --page-gutter: 24px;
     --section-y: 64px;
+    --header-height: 72px;
     --second-family: "Montserrat", sans-serif;
 }
 
@@ -54,17 +55,22 @@ body {
 }
 
 .site-header {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 50;
+    left: 0;
+    right: 0;
+    z-index: 80;
+    height: var(--header-height);
     background: #ffffff;
-    transition:
-        box-shadow 0.35s ease,
-        background-color 0.35s ease;
+    transition: box-shadow 0.35s ease;
 }
 
 .site-header.is-scrolled {
-    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.1);
+}
+
+body {
+    padding-top: var(--header-height);
 }
 
 a {
@@ -134,7 +140,7 @@ header nav button,
 
 .mobile-menu {
     position: fixed;
-    top: 72px;
+    top: var(--header-height);
     left: 0;
     right: 0;
     bottom: 0;
@@ -1778,5 +1784,44 @@ body.menu-open {
 
     .footer-bottom {
         margin-top: 72px;
+    }
+}
+/* --- Scroll reveals --- */
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+            opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal="fade"] {
+        transform: scale(1.03);
+    }
+
+    [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    [data-reveal-stagger] > * {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+            opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(var(--reveal-i, 0) * 80ms);
+    }
+
+    [data-reveal-stagger] > *:nth-child(1) { --reveal-i: 0; }
+    [data-reveal-stagger] > *:nth-child(2) { --reveal-i: 1; }
+    [data-reveal-stagger] > *:nth-child(3) { --reveal-i: 2; }
+    [data-reveal-stagger] > *:nth-child(4) { --reveal-i: 3; }
+
+    [data-reveal-stagger].is-visible > * {
+        opacity: 1;
+        transform: none;
     }
 }

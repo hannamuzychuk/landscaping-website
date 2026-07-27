@@ -4,7 +4,6 @@ const HERO_COPY = {
 };
 
 const HERO_SLIDES = [
-    { src: "images/hero/hero-1.webp", alt: "Nowoczesna aranżacja ogrodu" },
     { src: "images/hero/hero-2.webp", alt: "Projekt ogrodu" },
     { src: "images/hero/hero-3.webp", alt: "Realizacja ogrodu" },
     { src: "images/hero/hero-4.webp", alt: "Aranżacja przestrzeni zielonej" },
@@ -17,32 +16,33 @@ function buildHeroSlides() {
     const wrapper = document.getElementById("hero-slides");
     if (!wrapper) return;
 
-    wrapper.innerHTML = HERO_SLIDES.map(function (slide, index) {
-        const titleTag = index === 0 ? "h1" : "p";
-
-        return (
-            '<div class="swiper-slide">' +
-            '<div class="hero-layout">' +
-            '<div class="hero-content">' +
-            '<div class="hero-text-block">' +
-            "<" + titleTag + ' class="hero-title font-display">' + HERO_COPY.title + "</" + titleTag + ">" +
-            '<p class="hero-text">' + HERO_COPY.text + "</p>" +
-            "</div>" +
-            '<div class="hero-actions">' +
-            '<a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>' +
-            '<a href="#projects" class="btn btn--outline">Zobacz nasze realizacje ' +
-            '<svg class="btn-arrow" width="16" height="16" aria-hidden="true">' +
-            '<use href="images/icons.svg#icon-arrow-down"></use>' +
-            "</svg></a>" +
-            "</div>" +
-            "</div>" +
-            '<div class="hero-media">' +
-            '<img class="hero-image" src="' + slide.src + '" alt="' + slide.alt + '" width="688" height="737">' +
-            "</div>" +
-            "</div>" +
-            "</div>"
-        );
-    }).join("");
+    wrapper.insertAdjacentHTML(
+        "beforeend",
+        HERO_SLIDES.map(function (slide) {
+            return (
+                '<div class="swiper-slide">' +
+                '<div class="hero-layout">' +
+                '<div class="hero-content">' +
+                '<div class="hero-text-block">' +
+                '<p class="hero-title font-display">' + HERO_COPY.title + "</p>" +
+                '<p class="hero-text">' + HERO_COPY.text + "</p>" +
+                "</div>" +
+                '<div class="hero-actions">' +
+                '<a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>' +
+                '<a href="#projects" class="btn btn--outline">Zobacz nasze realizacje ' +
+                '<svg class="btn-arrow" width="16" height="16" aria-hidden="true">' +
+                '<use href="images/icons.svg#icon-arrow-down"></use>' +
+                "</svg></a>" +
+                "</div>" +
+                "</div>" +
+                '<div class="hero-media">' +
+                '<img class="hero-image" src="' + slide.src + '" alt="' + slide.alt + '" width="688" height="737">' +
+                "</div>" +
+                "</div>" +
+                "</div>"
+            );
+        }).join("")
+    );
 }
 
 buildHeroSlides();
@@ -232,6 +232,40 @@ function updateHeaderScroll() {
 
 updateHeaderScroll();
 window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+
+function initScrollReveals() {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = document.querySelectorAll("[data-reveal], [data-reveal-stagger]");
+
+    if (!targets.length) return;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        targets.forEach(function (el) {
+            el.classList.add("is-visible");
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            });
+        },
+        {
+            threshold: 0.14,
+            rootMargin: "0px 0px -6% 0px",
+        }
+    );
+
+    targets.forEach(function (el) {
+        observer.observe(el);
+    });
+}
+
+initScrollReveals();
 
 const grid = document.querySelector(".projects-gallery");
 const projectsStage = document.querySelector(".projects-stage");
