@@ -1,6 +1,6 @@
 # giarddesign
 
-## Polski
+## PL
 
 Landing page odwzorowany z projektu Figma w ramach procesu rekrutacyjnego dla agencji [adRespect.pl](https://adrespect.pl).
 
@@ -42,7 +42,7 @@ Projekt graficzny © adRespect. Kod jest własnością autora zadania.
 
 ---
 
-## English
+## ENG
 
 Landing page built from a Figma design as part of the recruitment process for [adRespect.pl](https://adrespect.pl).
 
