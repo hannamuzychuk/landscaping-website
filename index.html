@@ -8,40 +8,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
-    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: "#111111",
-                        light: "#ffffff",
-                        beige: "#dcc1ab",
-                        cream: "#f5f0ec",
-                        green: "#1b5b31"
-                    },
-                    maxWidth: {
-                        page: "1440px",
-                    },
-                    fontFamily: {
-                        sans: ["Inter", "sans-serif"],
-                        display: ["Montserrat", "sans-serif"],
-                    },
-                },
-            },
-        };
-    </script>
+    <script src="tailwind.config.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-cream font-sans text-dark">
-    
-    
-    <header class="bg-light">
+    <header class="site-header bg-light">
         <nav class="page-shell flex h-[72px] items-center justify-between" aria-label="Main">
             <a href="#" class="shrink-0">
                 <img src="images/logo.svg" alt="giarddesign" width="114" height="19">
@@ -145,127 +119,7 @@
     <!-- ========== HERO ========== -->
     <section id="hero" class="hero bg-beige" aria-label="Intro">
         <div class="swiper hero-swiper">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <div class="hero-layout">
-                        <div class="hero-content">
-                            <div class="hero-text-block">
-                                <h1 class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</h1>
-                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
-                            </div>
-                            <div class="hero-actions">
-                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
-                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
-                            </div>
-                        </div>
-                        <div class="hero-media">
-                            <img class="hero-image" src="images/hero/hero-1.webp" alt="Nowoczesna aranżacja ogrodu" width="688" height="737">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="hero-layout">
-                        <div class="hero-content">
-                            <div class="hero-text-block">
-                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
-                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
-                            </div>
-                            <div class="hero-actions">
-                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
-                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
-                            </div>
-                        </div>
-                        <div class="hero-media">
-                            <img class="hero-image" src="images/hero/hero-2.webp" alt="Projekt ogrodu" width="688" height="737">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="hero-layout">
-                        <div class="hero-content">
-                            <div class="hero-text-block">
-                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
-                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
-                            </div>
-                            <div class="hero-actions">
-                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
-                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
-                            </div>
-                        </div>
-                        <div class="hero-media">
-                            <img class="hero-image" src="images/hero/hero-3.webp" alt="Realizacja ogrodu" width="688" height="737">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="hero-layout">
-                        <div class="hero-content">
-                            <div class="hero-text-block">
-                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
-                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
-                            </div>
-                            <div class="hero-actions">
-                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
-                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
-                            </div>
-                        </div>
-                        <div class="hero-media">
-                            <img class="hero-image" src="images/hero/hero-4.webp" alt="Aranżacja przestrzeni zielonej" width="688" height="737">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="hero-layout">
-                        <div class="hero-content">
-                            <div class="hero-text-block">
-                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
-                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
-                            </div>
-                            <div class="hero-actions">
-                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
-                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
-                            </div>
-                        </div>
-                        <div class="hero-media">
-                            <img class="hero-image" src="images/hero/hero-5.webp" alt="Nowoczesny ogród" width="688" height="737">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="hero-layout">
-                        <div class="hero-content">
-                            <div class="hero-text-block">
-                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
-                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
-                            </div>
-                            <div class="hero-actions">
-                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
-                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
-                            </div>
-                        </div>
-                        <div class="hero-media">
-                            <img class="hero-image" src="images/hero/hero-6.webp" alt="Projektowanie ogrodów" width="688" height="737">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="hero-layout">
-                        <div class="hero-content">
-                            <div class="hero-text-block">
-                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
-                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
-                            </div>
-                            <div class="hero-actions">
-                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
-                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
-                            </div>
-                        </div>
-                        <div class="hero-media">
-                            <img class="hero-image" src="images/hero/hero-7.webp" alt="Ogród GiardDesign" width="688" height="737">
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="swiper-wrapper" id="hero-slides"></div>
 
             <div class="hero-media-ui">
                 <div class="hero-pagination swiper-pagination" aria-label="Wybór slajdu"></div>
@@ -277,7 +131,7 @@
                     </button>
                     <button type="button" class="hero-arrow" id="hero-next" aria-label="Następny slajd">
                         <svg class="hero-arrow__icon" width="48" height="48" aria-hidden="true">
-                            <use href="images/icons.svg#icon-arrow-right"></use>
+                            <use href="images/icons.svg#icon-hero-arrow-right"></use>
                         </svg>
                     </button>
                 </div>
@@ -290,67 +144,86 @@
         <div class="page-shell">
             <div class="offer-header">
                 <p class="offer-label">Oferta</p>
-                <h2 class="offer-title font-display italic">Działamy kompleksowo</h2>
+                <h2 class="offer-title font-display">
+                    Działamy <em class="italic">kompleksowo</em>
+                </h2>
                 <p class="offer-description">
-                    Oferujemy kompletną obsługę inwestycji terenów zielonych. Projektujemy nowoczesne ogrody przydomowe oraz rezydencjonalne. Stworzymy dla Ciebie projekt, zwizualizujemy go i wcielimy w życie, a na każdym etapie posłużymy radą i wieloletnim doświadczeniem.
+                    Oferujemy kompletną obsługę inwestycji terenów zielonych. Projektujemy nowoczesne ogrody przydomowe oraz rezydencjonalne. Stworzymy dla Ciebie projekt, zwizualizujemy go i wcielimy w&nbsp;życie, a na każdym etapie posłużymy radą i wieloletnim doświadczeniem.
                 </p>
             </div>
 
             <div class="offer-cards">
-                <article class="offer-card">
-                    <div>
-                        <svg class="offer-card-icon" width="40" height="40" aria-hidden="true">
-                            <use href="images/icons.svg#icon-project"></use>
-                        </svg>
+                <a href="#about" class="offer-card">
+                    <div class="offer-card__body">
+                        <span class="offer-card-icon offer-card-icon--project" aria-hidden="true"></span>
                         <h3 class="offer-card-title">Projekty</h3>
                         <p class="offer-card-text">
                             Zaprojektujemy Twój ogród w nowoczesnym stylu i z najlepszym wykorzystaniem istniejącej przestrzeni.
                         </p>
                     </div>
-                    <a href="#about" class="offer-card-link">
+                    <span class="offer-card-link">
                         Dowiedz się więcej
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </article>
-
-                <article class="offer-card">
-                    <div>
-                        <svg class="offer-card-icon" width="48" height="29" aria-hidden="true">
-                            <use href="images/icons.svg#icon-vizualizacja"></use>
+                        <svg class="offer-card-link__icon" width="16" height="16" aria-hidden="true">
+                            <use href="images/icons.svg#icon-arrow-right"></use>
                         </svg>
+                    </span>
+                </a>
+
+                <a href="#about" class="offer-card">
+                    <div class="offer-card__body">
+                        <span class="offer-card-icon offer-card-icon--viz" aria-hidden="true"></span>
                         <h3 class="offer-card-title">Wizualizacje</h3>
                         <p class="offer-card-text">
                             Przedstawimy Ci projekty koncepcyjne w postaci wirtualnego spaceru animowanego w technologii 3D.
                         </p>
                     </div>
-                    <a href="#about" class="offer-card-link">
+                    <span class="offer-card-link">
                         Dowiedz się więcej
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </article>
-
-                <article class="offer-card">
-                    <div>
-                        <svg class="offer-card-icon" width="44" height="44" aria-hidden="true">
-                            <use href="images/icons.svg#icon-realizacja"></use>
+                        <svg class="offer-card-link__icon" width="16" height="16" aria-hidden="true">
+                            <use href="images/icons.svg#icon-arrow-right"></use>
                         </svg>
+                    </span>
+                </a>
+
+                <a href="#projects" class="offer-card">
+                    <div class="offer-card__body">
+                        <span class="offer-card-icon offer-card-icon--realizacja" aria-hidden="true"></span>
                         <h3 class="offer-card-title">Realizacje</h3>
                         <p class="offer-card-text">
                             Zrealizujemy Twoje marzenie przy użyciu najnowszych rozwiązań i zaawansowanych technologii.
                         </p>
                     </div>
-                    <a href="#projects" class="offer-card-link">
+                    <span class="offer-card-link">
                         Zobacz nasze realizacje
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </article>
+                        <svg class="offer-card-link__icon" width="16" height="16" aria-hidden="true">
+                            <use href="images/icons.svg#icon-arrow-right"></use>
+                        </svg>
+                    </span>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- ========== ABOUT ========== -->
-    <section id="about" class="bg-green text-cream">
-        <div class="about-shell mx-auto grid w-full max-w-page lg:grid-cols-2 lg:min-h-[720px]">
+    <section id="about" class="about">
+        <div class="about-layout">
+            <div class="about-content">
+                <div class="about-text-block">
+                    <p class="about-label">O firmie</p>
+                    <h2 class="about-title font-display italic">
+                        Tworzymy<br>z pasją
+                    </h2>
+                    <p class="about-text">
+                        Każdy projekt to nowe wyzwanie. Dlatego nasz zespół tworzą wykwalifikowani projektanci oraz architekci, których zadaniem jest rozpoznanie i realizacja potrzeb każdego Klienta. Nasza specjalizacja to przestrzenie nowoczesne, które charakteryzuje minimalizm, geometria i elegancka prostota. Tworzymy ogrody małoobsługowe, dostosowane do współczesnego trybu życia.
+                    </p>
+                </div>
+                <a href="#projects" class="btn btn--outline-light">
+                    Poznaj nas bliżej
+                    <svg class="btn-arrow" width="16" height="16" aria-hidden="true">
+                        <use href="images/icons.svg#icon-arrow-right"></use>
+                    </svg>
+                </a>
+            </div>
             <div class="about-media">
                 <img
                     class="about-image"
@@ -360,107 +233,97 @@
                     height="720"
                 >
             </div>
-            <div class="about-content flex flex-col justify-center">
-                <p class="about-label">O firmie</p>
-                <h2 class="about-title font-display italic">
-                    Tworzymy<br>z pasją
-                </h2>
-                <p class="about-text">
-                    Każdy projekt to nowe wyzwanie. Dlatego nasz zespół tworzą wykwalifikowani projektanci oraz architekci, których zadaniem jest rozpoznanie i realizacja potrzeb każdego Klienta. Nasza specjalizacja to przestrzenie nowoczesne, które charakteryzuje minimalizm, geometria i elegancka prostota. Tworzymy ogrody małoobsługowe, dostosowane do współczesnego trybu życia.
-                </p>
-                <a href="#projects" class="btn btn--outline-light">
-                    Poznaj nas bliżej
-                    <span class="btn-arrow" aria-hidden="true">→</span>
-                </a>
-            </div>
         </div>
     </section>
 
     <!-- ========== PROJECTS ========== -->
-    <section id="projects" class="section section--flush-bottom projects bg-beige">
+    <section id="projects" class="section section--flush-bottom projects">
         <div class="page-shell">
             <div class="projects-header">
                 <p class="projects-label">Realizacje</p>
                 <h2 class="projects-title">
-                    Nasze <em class="font-display italic">projekty</em>
+                    Nasze <em>projekty</em>
                 </h2>
             </div>
+        </div>
 
+        <div class="projects-stage">
             <div class="projects-gallery">
-                <div class="projects-item projects-item--tall">
-                    <img src="images/projects/project-1.webp" alt="Kolorowy ogród tarasowy z gęstymi rabatami kwiatowymi, przystrzyżonymi krzewami i drzewem parasolowym" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--short">
-                    <img src="images/projects/project-2.webp" alt="Nowoczesny ogród z falistym trawnikiem, żwirową ścieżką i kulistymi krzewami na tle drzew" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--mid">
-                    <img src="images/projects/project-3.webp" alt="Ogród użytkowy z grządkami warzywnymi, taczką na trawniku i altaną gospodarczą przy lesie" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--mid">
-                    <img src="images/projects/project-4.webp" alt="Żwirowa ścieżka wśród rabat z żółtymi kwiatami, żywopłotem i wysokimi sosnami w tle" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--short">
-                    <img src="images/projects/project-5.webp" alt="Zadbany ogród z białymi krzewami kwitnącymi, klonem o czerwonych liściach i taczką ogrodową" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--tall">
-                    <img src="images/projects/project-6.webp" alt="Dziedziniec przy kamiennej zabudowie z żwirem, rabatami kwiatowymi i drewnianymi beczkami" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--tall">
-                    <img src="images/projects/project-7.webp" alt="Przystrzyżone kuliste krzewy na rabacie z ziemią okrywową, w słońcu przebijającym się przez drzewa" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--mid">
-                    <img src="images/projects/project-8.webp" alt="Rząd palm w donicach na metalowej półce w ogrodzie, oświetlonych ciepłym światłem" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--short">
-                    <img src="images/projects/project-9.webp" alt="Kamienna ścieżka ogrodowa obrzeżona pomarańczowymi kwiatami, prowadząca pod zieloną altaną" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--short projects-item--extra" hidden>
-                    <img src="images/projects/project-10.webp" alt="Kamienna aleja pod drewnianą pergolą z kolumnami, bujną zielenią i ogrodową ławką" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--mid projects-item--extra" hidden>
-                    <img src="images/projects/project-11.webp" alt="Ozdobna altana ogrodowa wśród czerwonych kwiatów i drzew w miejskim parku" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--tall projects-item--extra" hidden>
-                    <img src="images/projects/project-12.webp" alt="Drewniany leżak w paski na trawniku pod kwitnącymi różowymi gałęziami" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--mid projects-item--extra" hidden>
-                    <img src="images/projects/project-13.webp" alt="Zaciszny zakątek ogrodu z mozaikowym stolikiem, trawami ozdobnymi i bujnymi hostami" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--short projects-item--extra" hidden>
-                    <img src="images/projects/project-14.webp" alt="Formalny ogród parterowy z geometrycznymi żywopłotami bukszpanu i stożkowymi krzewami" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--tall projects-item--extra" hidden>
-                    <img src="images/projects/project-15.webp" alt="Wijąca się jasna ścieżka wśród palm sagowców i przystrzyżonych krzewów na trawniku" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--mid projects-item--extra" hidden>
-                    <img src="images/projects/project-16.webp" alt="Widok z góry na ozdobny parter z wzorzystymi żywopłotami i kolorowymi rabatami" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--short projects-item--extra" hidden>
-                    <img src="images/projects/project-17.webp" alt="Sukulenty w donicach terracotta na drewnianej półce wśród bujnej zieleni ogrodu" loading="lazy">
-                </div>
-                <div class="projects-item projects-item--tall projects-item--extra" hidden>
-                    <img src="images/projects/project-18.webp" alt="Czerwona drabina z konewką pełną sukulentów jako dekoracja ogrodu przy ścianie" loading="lazy">
-                </div>
-
-                <div class="projects-fade" aria-hidden="true"></div>
-
-                <button type="button" id="projects-expand" class="btn btn--outline projects-expand">
-                    Rozwiń
-                    <span aria-hidden="true">↓</span>
+                <button type="button" class="projects-item projects-item--tall" data-lightbox-index="0" aria-label="Otwórz zdjęcie: Kolorowy ogród tarasowy z gęstymi rabatami kwiatowymi, przystrzyżonymi krzewami i drzewem parasolowym">
+                    <img src="images/projects/project-1.webp" alt="Kolorowy ogród tarasowy z gęstymi rabatami kwiatowymi, przystrzyżonymi krzewami i drzewem parasolowym" loading="lazy" width="451" height="601">
+                </button>
+                <button type="button" class="projects-item projects-item--short" data-lightbox-index="1" aria-label="Otwórz zdjęcie: Nowoczesny ogród z falistym trawnikiem, żwirową ścieżką i kulistymi krzewami na tle drzew">
+                    <img src="images/projects/project-2.webp" alt="Nowoczesny ogród z falistym trawnikiem, żwirową ścieżką i kulistymi krzewami na tle drzew" loading="lazy" width="451" height="338">
+                </button>
+                <button type="button" class="projects-item projects-item--mid" data-lightbox-index="2" aria-label="Otwórz zdjęcie: Ogród użytkowy z grządkami warzywnymi, taczką na trawniku i altaną gospodarczą przy lesie">
+                    <img src="images/projects/project-3.webp" alt="Ogród użytkowy z grządkami warzywnymi, taczką na trawniku i altaną gospodarczą przy lesie" loading="lazy" width="451" height="451">
+                </button>
+                <button type="button" class="projects-item projects-item--mid" data-lightbox-index="3" aria-label="Otwórz zdjęcie: Żwirowa ścieżka wśród rabat z żółtymi kwiatami, żywopłotem i wysokimi sosnami w tle">
+                    <img src="images/projects/project-4.webp" alt="Żwirowa ścieżka wśród rabat z żółtymi kwiatami, żywopłotem i wysokimi sosnami w tle" loading="lazy" width="451" height="451">
+                </button>
+                <button type="button" class="projects-item projects-item--short" data-lightbox-index="4" aria-label="Otwórz zdjęcie: Zadbany ogród z białymi krzewami kwitnącymi, klonem o czerwonych liściach i taczką ogrodową">
+                    <img src="images/projects/project-5.webp" alt="Zadbany ogród z białymi krzewami kwitnącymi, klonem o czerwonych liściach i taczką ogrodową" loading="lazy" width="451" height="338">
+                </button>
+                <button type="button" class="projects-item projects-item--tall" data-lightbox-index="5" aria-label="Otwórz zdjęcie: Dziedziniec przy kamiennej zabudowie z żwirem, rabatami kwiatowymi i drewnianymi beczkami">
+                    <img src="images/projects/project-6.webp" alt="Dziedziniec przy kamiennej zabudowie z żwirem, rabatami kwiatowymi i drewnianymi beczkami" loading="lazy" width="451" height="601">
+                </button>
+                <button type="button" class="projects-item projects-item--tall" data-lightbox-index="6" aria-label="Otwórz zdjęcie: Przystrzyżone kuliste krzewy na rabacie z ziemią okrywową, w słońcu przebijającym się przez drzewa">
+                    <img src="images/projects/project-7.webp" alt="Przystrzyżone kuliste krzewy na rabacie z ziemią okrywową, w słońcu przebijającym się przez drzewa" loading="lazy" width="451" height="601">
+                </button>
+                <button type="button" class="projects-item projects-item--mid" data-lightbox-index="7" aria-label="Otwórz zdjęcie: Rząd palm w donicach na metalowej półce w ogrodzie, oświetlonych ciepłym światłem">
+                    <img src="images/projects/project-8.webp" alt="Rząd palm w donicach na metalowej półce w ogrodzie, oświetlonych ciepłym światłem" loading="lazy" width="451" height="451">
+                </button>
+                <button type="button" class="projects-item projects-item--short" data-lightbox-index="8" aria-label="Otwórz zdjęcie: Kamienna ścieżka ogrodowa obrzeżona pomarańczowymi kwiatami, prowadząca pod zieloną altaną">
+                    <img src="images/projects/project-9.webp" alt="Kamienna ścieżka ogrodowa obrzeżona pomarańczowymi kwiatami, prowadząca pod zieloną altaną" loading="lazy" width="451" height="338">
+                </button>
+                <button type="button" class="projects-item projects-item--short projects-item--extra" data-lightbox-index="9" hidden aria-label="Otwórz zdjęcie: Kamienna aleja pod drewnianą pergolą z kolumnami, bujną zielenią i ogrodową ławką">
+                    <img src="images/projects/project-10.webp" alt="Kamienna aleja pod drewnianą pergolą z kolumnami, bujną zielenią i ogrodową ławką" loading="lazy" width="451" height="338">
+                </button>
+                <button type="button" class="projects-item projects-item--mid projects-item--extra" data-lightbox-index="10" hidden aria-label="Otwórz zdjęcie: Ozdobna altana ogrodowa wśród czerwonych kwiatów i drzew w miejskim parku">
+                    <img src="images/projects/project-11.webp" alt="Ozdobna altana ogrodowa wśród czerwonych kwiatów i drzew w miejskim parku" loading="lazy" width="451" height="451">
+                </button>
+                <button type="button" class="projects-item projects-item--tall projects-item--extra" data-lightbox-index="11" hidden aria-label="Otwórz zdjęcie: Drewniany leżak w paski na trawniku pod kwitnącymi różowymi gałęziami">
+                    <img src="images/projects/project-12.webp" alt="Drewniany leżak w paski na trawniku pod kwitnącymi różowymi gałęziami" loading="lazy" width="451" height="601">
+                </button>
+                <button type="button" class="projects-item projects-item--mid projects-item--extra" data-lightbox-index="12" hidden aria-label="Otwórz zdjęcie: Zaciszny zakątek ogrodu z mozaikowym stolikiem, trawami ozdobnymi i bujnymi hostami">
+                    <img src="images/projects/project-13.webp" alt="Zaciszny zakątek ogrodu z mozaikowym stolikiem, trawami ozdobnymi i bujnymi hostami" loading="lazy" width="451" height="451">
+                </button>
+                <button type="button" class="projects-item projects-item--short projects-item--extra" data-lightbox-index="13" hidden aria-label="Otwórz zdjęcie: Formalny ogród parterowy z geometrycznymi żywopłotami bukszpanu i stożkowymi krzewami">
+                    <img src="images/projects/project-14.webp" alt="Formalny ogród parterowy z geometrycznymi żywopłotami bukszpanu i stożkowymi krzewami" loading="lazy" width="451" height="338">
+                </button>
+                <button type="button" class="projects-item projects-item--tall projects-item--extra" data-lightbox-index="14" hidden aria-label="Otwórz zdjęcie: Wijąca się jasna ścieżka wśród palm sagowców i przystrzyżonych krzewów na trawniku">
+                    <img src="images/projects/project-15.webp" alt="Wijąca się jasna ścieżka wśród palm sagowców i przystrzyżonych krzewów na trawniku" loading="lazy" width="451" height="601">
+                </button>
+                <button type="button" class="projects-item projects-item--mid projects-item--extra" data-lightbox-index="15" hidden aria-label="Otwórz zdjęcie: Widok z góry na ozdobny parter z wzorzystymi żywopłotami i kolorowymi rabatami">
+                    <img src="images/projects/project-16.webp" alt="Widok z góry na ozdobny parter z wzorzystymi żywopłotami i kolorowymi rabatami" loading="lazy" width="451" height="451">
+                </button>
+                <button type="button" class="projects-item projects-item--short projects-item--extra" data-lightbox-index="16" hidden aria-label="Otwórz zdjęcie: Sukulenty w donicach terracotta na drewnianej półce wśród bujnej zieleni ogrodu">
+                    <img src="images/projects/project-17.webp" alt="Sukulenty w donicach terracotta na drewnianej półce wśród bujnej zieleni ogrodu" loading="lazy" width="451" height="338">
+                </button>
+                <button type="button" class="projects-item projects-item--tall projects-item--extra" data-lightbox-index="17" hidden aria-label="Otwórz zdjęcie: Czerwona drabina z konewką pełną sukulentów jako dekoracja ogrodu przy ścianie">
+                    <img src="images/projects/project-18.webp" alt="Czerwona drabina z konewką pełną sukulentów jako dekoracja ogrodu przy ścianie" loading="lazy" width="451" height="601">
                 </button>
             </div>
+
+            <div class="projects-fade" aria-hidden="true"></div>
+
+            <button type="button" id="projects-expand" class="btn btn--outline projects-expand" aria-expanded="false">
+                <span class="projects-expand__label">Rozwiń</span>
+                <svg class="btn-arrow" width="16" height="16" aria-hidden="true">
+                    <use class="projects-expand__icon" href="images/icons.svg#icon-arrow-down"></use>
+                </svg>
+            </button>
         </div>
     </section>
 
     <!-- ========== INSTAGRAM ========== -->
-    <section id="instagram" class="section bg-cream">
-        <div class="page-shell">
-            <div class="instagram-box mx-auto flex max-w-[1040px] flex-col items-start justify-center gap-10 bg-green px-8 py-16 text-cream md:flex-row md:items-center md:justify-between md:gap-16 md:px-[110px] lg:min-h-[358px]">
+    <section id="instagram" class="instagram">
+        <div class="instagram-box">
             <h2 class="instagram-title">
                 Zostańmy w kontakcie!<br>
-                Znajdziesz nas na <em class="font-display italic">Instagramie</em>.
+                Znajdziesz nas na <em>Instagramie</em>.
             </h2>
-            <div class="instagram-aside flex flex-col items-start gap-6">
+            <div class="instagram-aside">
                 <p class="instagram-text">
                     Śledź nasze<br>
                     najnowsze realizacje!
@@ -474,20 +337,19 @@
                     Instagram
                 </a>
             </div>
-            </div>
         </div>
     </section>
     </main>
 
     <!-- ========== FOOTER ========== -->
-    <footer id="contact" class="section footer bg-dark text-cream">
-        <div class="footer-shell page-shell">
-            <div class="footer-top flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+    <footer id="contact" class="footer">
+        <div class="footer-shell">
+            <div class="footer-top">
                 <a href="#" class="footer-brand">
                     <img src="images/logo-light.svg" alt="giarddesign" width="114" height="19">
                 </a>
-                
-                <div class="footer-cta flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+
+                <div class="footer-cta">
                     <p class="footer-cta-text">Daj znać, co możemy dla Ciebie zrobić!</p>
                     <a href="#contact" class="btn btn--primary">
                         Skontaktuj się z nami
@@ -495,32 +357,35 @@
                 </div>
             </div>
 
-            <hr class="footer-line footer-divider my-[62px]">
+            <hr class="footer-line">
 
-            <div class="footer-main flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                <ul class="footer-links flex flex-wrap gap-8 md:gap-12" aria-label="Footer">
+            <div class="footer-main">
+                <ul class="footer-links" aria-label="Footer">
                     <li><a href="#contact">Kontakt</a></li>
-                    <li><a href="https://www.instagram.com/">Instagram</a></li>
-                    <li><a href="https://www.facebook.com/">Facebook</a></li>
-                    <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 </ul>
 
-            <div class="footer-contact flex flex-col gap-2 sm:flex-row sm:gap-12">
-                <a href="tel:...">000-000-000</a>
-                <a href="mailto:...">giarddesign@kontakt.pl</a>
-              </div>
+                <div class="footer-contact">
+                    <a href="tel:000000000">000-000-000</a>
+                    <a href="mailto:giarddesign@kontakt.pl">giarddesign@kontakt.pl</a>
+                </div>
             </div>
 
-              <div class="footer-bottom mt-[120px] flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div class="footer-bottom">
                 <p>Prawa zastrzeżone © 2022</p>
-                <p class="footer-made-by flex items-center gap-4">
-                  <span>made by</span>
-                  <img src="images/logo-footer.svg" alt="" width="113" height="23">
+                <p class="footer-made-by">
+                    <span>made by</span>
+                    <img src="images/logo-footer.svg" alt="adRespect" width="113" height="23">
                 </p>
-              </div>
-
+            </div>
         </div>
     </footer>
+    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
