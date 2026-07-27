@@ -9,9 +9,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
     <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -40,7 +42,7 @@
     
     
     <header class="bg-light">
-        <nav class="mx-auto flex h-[72px] max-w-page items-center justify-between px-6 md:px-10 lg:px-[89px]" aria-label="Main">
+        <nav class="page-shell flex h-[72px] items-center justify-between" aria-label="Main">
             <a href="#" class="shrink-0">
                 <img src="images/logo.svg" alt="giarddesign" width="114" height="19">
             </a>
@@ -57,10 +59,10 @@
                             Oferta
                             <span class="nav-caret" aria-hidden="true"></span>
                         </button>
-                        <ul id="offer-menu" hidden>
-                            <li><a href="#offer">Projekty</a></li>
-                            <li><a href="#offer">Wizualizacje</a></li>
-                            <li><a href="#offer">Realizacje</a></li>
+                        <ul id="offer-menu" class="offer-menu" hidden>
+                            <li><a class="offer-menu__link" href="#offer">Projekty</a></li>
+                            <li><a class="offer-menu__link" href="#offer">Wizualizacje</a></li>
+                            <li><a class="offer-menu__link" href="#projects">Realizacje</a></li>
                         </ul>
                     </li>
                     <li class="relative">
@@ -74,25 +76,27 @@
                     </li>
                 </ul>
 
-                <div class="search relative flex items-center" id="search">
+                <div class="search relative hidden items-center lg:flex" id="search">
                     <button type="button" id="search-btn" aria-label="Search">
                         <svg width="24" height="24" aria-hidden="true">
                             <use href="images/icons.svg#icon-search"></use>
                         </svg>
                     </button>
                     <div class="search-panel">
-                        <input
-                            type="search"
-                            class="search-input"
-                            id="search-input"
-                            placeholder="Szukaj..."
-                            aria-label="Search"
-                        >
-                        <button class="search-close" type="button" id="search-close" aria-label="Close">
-                            <svg width="20" height="20" aria-hidden="true">
-                                <use href="images/icons.svg#icon-close"></use>
-                            </svg>
-                        </button>
+                        <div class="search-field">
+                            <input
+                                type="search"
+                                class="search-input"
+                                id="search-input"
+                                placeholder="Szukaj..."
+                                aria-label="Search"
+                            >
+                            <button class="search-close" type="button" id="search-close" aria-label="Zamknij wyszukiwanie">
+                                <svg width="18" height="18" aria-hidden="true">
+                                    <use href="images/icons.svg#icon-close"></use>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -104,53 +108,186 @@
             </div>
         </nav>
 
-        <div  id="mobile-menu" hidden>
-            <a href="#offer">Oferta</a>
-            <a href="#about">O firmie</a>
-            <a href="#projects">Realizacje</a>
-            <a href="#contact">Kontakt</a>
+        <div id="mobile-menu" class="mobile-menu" hidden>
+            <div class="mobile-menu__panel">
+                <div class="relative mobile-menu__search-wrap">
+                    <label for="mobile-search-input" class="sr-only">Szukaj</label>
+                    <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" width="20" height="20" aria-hidden="true">
+                        <use href="images/icons.svg#icon-search"></use>
+                    </svg>
+                    <input
+                        type="search"
+                        id="mobile-search-input"
+                        class="search-input mobile-search-input h-10 w-full"
+                        placeholder="Szukaj..."
+                        aria-label="Szukaj"
+                    >
+                    <button
+                        type="button"
+                        id="mobile-search-close"
+                        class="search-close mobile-search-close"
+                        aria-label="Wyczyść wyszukiwanie"
+                    >
+                        <svg width="18" height="18" aria-hidden="true">
+                            <use href="images/icons.svg#icon-close"></use>
+                        </svg>
+                    </button>
+                </div>
+                <a class="mobile-menu__link" href="#offer">Oferta</a>
+                <a class="mobile-menu__link" href="#about">O firmie</a>
+                <a class="mobile-menu__link" href="#projects">Realizacje</a>
+                <a class="mobile-menu__link" href="#contact">Kontakt</a>
+            </div>
         </div>
     </header>
 
     <main>
     <!-- ========== HERO ========== -->
-    <section id="hero" class="bg-beige">
-        <div class="mx-auto grid max-w-page lg:grid-cols-2 lg:min-h-[737px]">
-            <div class="hero-content flex flex-col justify-center px-6 py-16 md:px-10 lg:px-[89px] lg:pr-16">
-                <h1 class="hero-title font-display">
-                    Nowoczesna aranżacja Twojego ogrodu
-                </h1>
-                <p class="hero-text">
-                    Marka GiardDesign to wieloletnie doświadczenie i wysoka estetyka realizacji. Oferujemy kompleksowy zakres usług z indywidualnym podejściem do każdego projektu.
-                </p>
-                <div class="hero-actions">
-                    <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
-                    <a href="#projects" class="btn btn--outline">
-                        Zobacz nasze realizacje
-                        <span class="btn-arrow" aria-hidden="true">↓</span>
-                    </a>
+    <section id="hero" class="hero bg-beige" aria-label="Intro">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="hero-layout">
+                        <div class="hero-content">
+                            <div class="hero-text-block">
+                                <h1 class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</h1>
+                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
+                            </div>
+                            <div class="hero-actions">
+                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
+                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-media">
+                            <img class="hero-image" src="images/hero/hero-1.webp" alt="Nowoczesna aranżacja ogrodu" width="688" height="737">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-layout">
+                        <div class="hero-content">
+                            <div class="hero-text-block">
+                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
+                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
+                            </div>
+                            <div class="hero-actions">
+                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
+                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-media">
+                            <img class="hero-image" src="images/hero/hero-2.webp" alt="Projekt ogrodu" width="688" height="737">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-layout">
+                        <div class="hero-content">
+                            <div class="hero-text-block">
+                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
+                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
+                            </div>
+                            <div class="hero-actions">
+                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
+                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-media">
+                            <img class="hero-image" src="images/hero/hero-3.webp" alt="Realizacja ogrodu" width="688" height="737">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-layout">
+                        <div class="hero-content">
+                            <div class="hero-text-block">
+                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
+                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
+                            </div>
+                            <div class="hero-actions">
+                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
+                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-media">
+                            <img class="hero-image" src="images/hero/hero-4.webp" alt="Aranżacja przestrzeni zielonej" width="688" height="737">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-layout">
+                        <div class="hero-content">
+                            <div class="hero-text-block">
+                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
+                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
+                            </div>
+                            <div class="hero-actions">
+                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
+                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-media">
+                            <img class="hero-image" src="images/hero/hero-5.webp" alt="Nowoczesny ogród" width="688" height="737">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-layout">
+                        <div class="hero-content">
+                            <div class="hero-text-block">
+                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
+                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
+                            </div>
+                            <div class="hero-actions">
+                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
+                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-media">
+                            <img class="hero-image" src="images/hero/hero-6.webp" alt="Projektowanie ogrodów" width="688" height="737">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="hero-layout">
+                        <div class="hero-content">
+                            <div class="hero-text-block">
+                                <p class="hero-title font-display">Nowoczesna aranżacja <span class="hero-br"></span>Twojego ogrodu</p>
+                                <p class="hero-text">Marka GiardDesign to wieloletnie doświadczenie i wysoka <span class="hero-br"></span>estetyka realizacji. Oferujemy kompleksowy zakres usług <span class="hero-br"></span>z indywidualnym podejściem do każdego projektu.</p>
+                            </div>
+                            <div class="hero-actions">
+                                <a href="#contact" class="btn btn--primary">Skontaktuj się z nami</a>
+                                <a href="#projects" class="btn btn--outline">Zobacz nasze realizacje <svg class="btn-arrow" width="16" height="16" aria-hidden="true"><use href="images/icons.svg#icon-arrow-down"></use></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-media">
+                            <img class="hero-image" src="images/hero/hero-7.webp" alt="Ogród GiardDesign" width="688" height="737">
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="hero-media">
-                <img
-                    class="hero-image"
-                    src="images/hero.webp"
-                    alt="Nowoczesna aranżacja Twojego ogrodu"
-                    width="688"
-                    height="737"
-                >
+            <div class="hero-media-ui">
+                <div class="hero-pagination swiper-pagination" aria-label="Wybór slajdu"></div>
                 <div class="hero-controls">
-                    <button type="button" class="hero-arrow" id="hero-prev" aria-label="Previous">←</button>
-                    <button type="button" class="hero-arrow" id="hero-next" aria-label="Next">→</button>
+                    <button type="button" class="hero-arrow" id="hero-prev" aria-label="Poprzedni slajd">
+                        <svg class="hero-arrow__icon" width="48" height="48" aria-hidden="true">
+                            <use href="images/icons.svg#icon-arrow-left"></use>
+                        </svg>
+                    </button>
+                    <button type="button" class="hero-arrow" id="hero-next" aria-label="Następny slajd">
+                        <svg class="hero-arrow__icon" width="48" height="48" aria-hidden="true">
+                            <use href="images/icons.svg#icon-arrow-right"></use>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ========== OFFER ========== -->
-    <section id="offer" class="offer bg-cream px-6 py-16 md:px-10 md:py-24 lg:px-[89px] lg:py-[120px]">
-        <div class="mx-auto max-w-page">
+    <section id="offer" class="section offer bg-cream">
+        <div class="page-shell">
             <div class="offer-header">
                 <p class="offer-label">Oferta</p>
                 <h2 class="offer-title font-display italic">Działamy kompleksowo</h2>
@@ -213,7 +350,7 @@
 
     <!-- ========== ABOUT ========== -->
     <section id="about" class="bg-green text-cream">
-        <div class="mx-auto grid max-w-page lg:grid-cols-2 lg:min-h-[720px]">
+        <div class="about-shell mx-auto grid w-full max-w-page lg:grid-cols-2 lg:min-h-[720px]">
             <div class="about-media">
                 <img
                     class="about-image"
@@ -223,7 +360,7 @@
                     height="720"
                 >
             </div>
-            <div class="about-content flex flex-col justify-center px-6 py-16 md:px-10 lg:pl-24 lg:pr-[89px]">
+            <div class="about-content flex flex-col justify-center">
                 <p class="about-label">O firmie</p>
                 <h2 class="about-title font-display italic">
                     Tworzymy<br>z pasją
@@ -240,9 +377,9 @@
     </section>
 
     <!-- ========== PROJECTS ========== -->
-    <section id="projects" class="projects bg-beige px-6 pt-16 pb-20 md:px-10 md:pt-24 lg:px-0 lg:pt-[120px] lg:pb-0">
-        <div class="mx-auto max-w-page">
-            <div class="projects-header px-0 lg:px-[160px]">
+    <section id="projects" class="section section--flush-bottom projects bg-beige">
+        <div class="page-shell">
+            <div class="projects-header">
                 <p class="projects-label">Realizacje</p>
                 <h2 class="projects-title">
                     Nasze <em class="font-display italic">projekty</em>
@@ -316,8 +453,9 @@
     </section>
 
     <!-- ========== INSTAGRAM ========== -->
-    <section id="instagram" class="bg-cream px-6 py-[60px] md:px-10 lg:px-[200px]">
-        <div class="instagram-box mx-auto flex max-w-[1040px] flex-col items-start justify-center gap-10 bg-green px-8 py-16 text-cream md:flex-row md:items-center md:justify-between md:gap-16 md:px-[110px] lg:min-h-[358px]">
+    <section id="instagram" class="section bg-cream">
+        <div class="page-shell">
+            <div class="instagram-box mx-auto flex max-w-[1040px] flex-col items-start justify-center gap-10 bg-green px-8 py-16 text-cream md:flex-row md:items-center md:justify-between md:gap-16 md:px-[110px] lg:min-h-[358px]">
             <h2 class="instagram-title">
                 Zostańmy w kontakcie!<br>
                 Znajdziesz nas na <em class="font-display italic">Instagramie</em>.
@@ -336,11 +474,14 @@
                     Instagram
                 </a>
             </div>
+            </div>
         </div>
     </section>
     </main>
-    <footer id="contact" class="footer bg-dark text-cream px-6 py-20 md:px-10 lg:px-[200px]">
-        <div class="footer-shell mx-auto max-w-[1040px]">
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="contact" class="section footer bg-dark text-cream">
+        <div class="footer-shell page-shell">
             <div class="footer-top flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
                 <a href="#" class="footer-brand">
                     <img src="images/logo-light.svg" alt="giarddesign" width="114" height="19">
